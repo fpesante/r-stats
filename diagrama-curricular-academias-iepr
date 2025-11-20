@@ -1,3 +1,4 @@
+#install.packages(c("htmlwidgets","DiagrammeR"))
 library(htmlwidgets)
 library(DiagrammeR)
 
@@ -16,10 +17,13 @@ diagram_content <- "
     Tidycensus [label = 'Tidycensus']
     GIS [label = 'GIS con R']
     Webscraping [label = 'Webscraping']
+    ggplot [label = 'ggplot2']
+    Datos_Categoricos [label = 'Datos Categóricos']
     
     Excel_basico [label = 'Excel Básico']
     Excel_intermedio [label = 'Excel Intermedio']
     Tableau [label = 'Tableau']
+    PowerBI [label = 'PowerBI']
     
     PRCS [label = 'PRCS']
     PUMS [label = 'PUMS']
@@ -27,17 +31,17 @@ diagram_content <- "
     
     # Conexiones
     R_basico -> RStudio
-    RStudio -> {RMarkdown Tidycensus GIS Webscraping}
+    RStudio -> {RMarkdown Tidycensus GIS Webscraping ggplot Datos_Categoricos}
     
     Excel_basico -> Excel_intermedio
-    Excel_intermedio -> Tableau
+    Excel_intermedio -> {Tableau PowerBI}
     
     PRCS -> {PUMS MAPS}
     
     # Ajuste de rangos para mejorar el diseño
     {rank = same; R_basico; Excel_basico; PRCS}
     {rank = same; RStudio; Excel_intermedio}
-    {rank = same; RMarkdown; Tidycensus; GIS; Webscraping; Tableau; PUMS; MAPS}
+    {rank = same; RMarkdown; Tidycensus; GIS; Webscraping; ggplot; Datos_Categoricos; Tableau; PowerBI; PUMS; MAPS}
   }
 "
 
